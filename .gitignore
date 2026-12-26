@@ -1,0 +1,8 @@
+.env
+data/raw/
+__pycache__/
+dist/
+# GenRank API 답 원문은 다시 배포하지 않는다. fetch_genrank.py로 받는다.
+data/genrank.json
+# 맨 처음 시안
+/index.html
