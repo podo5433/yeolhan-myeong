@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>성수에서 여럿이 갈 식당 - 열한 명인데요</title>
+<meta name="description" content="성수 식당의 신고 면적에 맞춰 일행을 앉혀 보고, 전화로 물어볼 말을 적어 줍니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23e2b23c'/%3E%3Crect x='7' y='12' width='18' height='8' fill='%236f4218'/%3E%3Cg fill='%23c2321d'%3E%3Ccircle cx='11' cy='7' r='3'/%3E%3Ccircle cx='21' cy='7' r='3'/%3E%3Ccircle cx='11' cy='25' r='3'/%3E%3Ccircle cx='21' cy='25' r='3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="canonical" href="https://podo5433.github.io/yeolhan-myeong/seongsu/">
+<meta property="og:title" content="성수에서 여럿이 갈 식당 - 열한 명인데요">
+<meta property="og:description" content="성수 식당의 신고 면적에 맞춰 일행을 앉혀 보고, 전화로 물어볼 말을 적어 줍니다.">
+<meta property="og:url" content="https://podo5433.github.io/yeolhan-myeong/seongsu/">
+<meta property="og:image" content="https://podo5433.github.io/yeolhan-myeong/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="식당 평면도에 열한 명이 앉아 있는 그림">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--wall:#e9efe9;--ink:#17301f;--soft:#4d6354;--floor:#e2b23c;--floor2:#d3a02c;--steel:#b9c4c1;--wood:#6f4218;--us:#c2321d;--line:#b7c5ba;--paper:#fff}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--wall);color:var(--ink);font:400 1rem/1.55 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overscroll-behavior-y:none}
+main{max-width:34rem;margin:0 auto;padding:calc(1.1rem + env(safe-area-inset-top)) 0 calc(2rem + env(safe-area-inset-bottom))}
+.pad{padding:0 1.15rem}
+h1{font-size:clamp(1.75rem,8.2vw,2.6rem);line-height:1.18;letter-spacing:-.045em;font-weight:800}
+h1 b{color:var(--us)}
+.lead{color:var(--soft);margin:.45rem 0 .9rem}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.count{display:flex;align-items:center;gap:.7rem}
+.count button{flex:none;width:3rem;height:3rem;border:2px solid var(--ink);background:none;border-radius:50%;font-size:1.5rem;line-height:1;font-weight:700}
+.count input{flex:1;min-width:0;height:3rem;accent-color:var(--us)}
+.view{overflow:hidden;touch-action:pan-y;margin-top:.6rem;cursor:grab}
+.track{display:flex;transition:transform .32s cubic-bezier(.2,.8,.3,1)}
+.track.drag{transition:none}
+.slide{flex:0 0 100%;min-width:0;padding:0 1.15rem}
+.slide svg{display:block;width:100%;height:auto}
+.name{font-size:1.2rem;font-weight:800;letter-spacing:-.02em;text-align:center}
+.meta{text-align:center;color:var(--soft);font-size:.92rem}
+.p{fill:var(--us);transition:transform .55s cubic-bezier(.3,.7,.3,1);transition-delay:calc(var(--i)*28ms)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.nav button{border:0;background:none;min-height:2.75rem;padding:0 .3rem;text-decoration:underline;text-underline-offset:.25em}
+.nav button:disabled{visibility:hidden}
+.say{border-top:2px solid var(--ink);margin-top:.3rem;padding-top:.8rem}
+.say p:first-child{font-size:1.35rem;line-height:1.35;font-weight:800;letter-spacing:-.03em}
+.say p+p{margin-top:.3rem;color:var(--soft)}
+.go{display:block;width:100%;min-height:3.4rem;margin-top:.9rem;border:0;border-radius:.4rem;background:var(--ink);color:#fff;font-weight:700;font-size:1.08rem;padding:.6rem 1rem}
+form{margin-top:1.8rem}
+label{font-weight:800;font-size:1.1rem}
+.find{width:100%;height:3.1rem;margin-top:.4rem;padding:0 .8rem;border:2px solid var(--ink);border-radius:.4rem;background:var(--paper);font-size:max(1rem,16px)}
+#hits{list-style:none;padding:0}
+#hits button{width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:.7rem .1rem;min-height:3rem}
+#hits small{display:block;color:var(--soft)}
+.where{display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem}
+.where label{flex:none;font-size:1rem}
+select{flex:1;min-width:0;height:3rem;padding:0 .7rem;border:2px solid var(--ink);border-radius:.4rem;background:var(--paper);font:inherit;font-size:max(1rem,16px);color:inherit}
+.two{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}.two>*{flex:1 1 9rem;margin:0}
+.line{display:grid;place-items:center;min-height:3.4rem;border:2px solid var(--ink);border-radius:.4rem;background:none;font-weight:700;color:inherit;text-decoration:none;text-align:center}
+[hidden]{display:none!important}
+h2.sec{margin-top:2rem;font-size:1.25rem;letter-spacing:-.03em;line-height:1.35}
+.fact{color:var(--soft);margin-top:.3rem}
+.areas{display:flex;flex-wrap:wrap;gap:0 1rem;margin-top:.5rem}.areas a{display:inline-grid;place-items:center;min-height:2.75rem;color:inherit;text-underline-offset:.25em}
+#all{list-style:none;padding:0;margin-top:.5rem}
+#all button{display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;width:100%;min-height:3rem;padding:.65rem .1rem;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+#all b{font-weight:700}#all small{display:block;color:var(--soft)}
+#all span:last-child{flex:none;max-width:42%;text-align:right}
+#all .no{color:var(--us);font-weight:700}
+.src{margin-top:1.8rem;color:var(--soft);font-size:.88rem}
+.src p+p{margin-top:.5rem}
+.src a,.fact a{color:inherit}
+.back{position:fixed;inset:0;background:#17301f99;opacity:0;visibility:hidden;transition:.25s}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:34rem;max-height:88vh;max-height:88dvh;margin:auto;overflow:auto;background:var(--paper);border-radius:1rem 1rem 0 0;padding:.4rem 1.15rem calc(1.2rem + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .28s,visibility .28s;overscroll-behavior:contain}
+.open .back{opacity:1;visibility:visible}.open .sheet{transform:none;visibility:visible}
+.grip{height:1.7rem;display:grid;place-items:center;touch-action:none}.grip:before{content:"";width:2.6rem;height:.3rem;border-radius:1rem;background:var(--line)}
+.sheet h2{font-size:1.3rem;letter-spacing:-.03em}
+.sheet ol{padding-left:1.3rem;margin:.6rem 0}.sheet li{padding:.35rem 0}
+.got{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.got button{flex:1 1 6.5rem;min-height:3rem;border:2px solid var(--ink);background:none;border-radius:.4rem;font-weight:700}
+.got [aria-pressed=true]{background:var(--ink);color:#fff}
+.x{width:100%;min-height:3rem;margin-top:.7rem;border:0;background:none;text-decoration:underline;text-underline-offset:.25em}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+ <div class="pad">
+  <h1><b id="who">열한 명</b>인데요,<br>자리 있나요?</h1>
+  <p class="lead">전화하기 전에 식당 크기에 맞춰 먼저 앉혀 보세요.</p>
+  <div class="where"><label for="area">모일 곳</label><select id="area"><option value="../">서울 어디서 모이세요?</option><option value="../gasan/">가산</option><option value="../gangnam/">강남</option><option value="../gangdong/">강동</option><option value="../gangseo/">강서</option><option value="../kondae/">건대</option><option value="../guro/">구로</option><option value="../nowon/">노원</option><option value="../dobong/">도봉</option><option value="../mapo/">마포</option><option value="../mokdong/">목동</option><option value="../sadang/">사당</option><option value="../seocho/">서초</option><option value="../seongbuk/">성북</option><option value="../seongsu/" selected>성수</option><option value="../songpa/">송파</option><option value="../suyu/">수유</option><option value="../sillim/">신림</option><option value="../sinchon/">신촌</option><option value="../yeongdeungpo/">영등포</option><option value="../yongsan/">용산</option><option value="../eunpyeong/">은평</option><option value="../euljiro/">을지로</option><option value="../jongno/">종로</option><option value="../jungnang/">중랑</option><option value="../cheongnyangni/">청량리</option></select></div>
+  <div class="count"><button type="button" id="minus" aria-label="한 명 빼기">−</button><input id="n" type="range" min="2" max="40" value="11" aria-label="사람 수"><button type="button" id="plus" aria-label="한 명 더하기">+</button></div>
+ </div>
+ <div class="view" id="view"><div class="track" id="track"></div></div>
+ <div class="pad">
+  <div class="nav"><button type="button" id="prev">더 작은 식당</button><button type="button" id="next">더 큰 식당</button></div>
+  <div class="say" aria-live="polite"><p id="v1"></p><p id="v2"></p></div>
+  <div class="two"><button type="button" class="go" id="go">전화로 물어볼 말</button><button type="button" class="line" id="share">단톡방에 보내기</button></div>
+  <h2 class="sec">AI가 성수에서 추천한 식당 30곳</h2><p class="fact">"성수 맛집 추천해 줘"에 AI가 쓴 답 6편 중 자리가 몇 개인지 숫자로 말한 답은 한 편도 없어요. <a href="https://www.genrank.com/ko-kr/c/places-dining/r/seoul-seongdong">GenRank.com에서 답 보기</a>(2026년 12월 20일에 시작한 주)</p><ul id="all"><li><button type="button"><span><b>고우성수</b><small>연무장길 9-1 · 61.2㎡ · Claude, ChatGPT</small></span><span></span></button></li><li><button type="button"><span><b>이태리국시성수 주식회사</b><small>왕십리로8길 18-1 · 172.2㎡ · Claude, 네이버 AI 브리핑</small></span><span></span></button></li><li><button type="button"><span><b>멘츠루</b><small>성수이로20길 10 · 48㎡ · ChatGPT, 네이버 AI 브리핑</small></span><span></span></button></li><li><button type="button"><span><b>일심정</b><small>성수이로 127 · 93.2㎡ · Claude</small></span><span></span></button></li><li><button type="button"><span><b>오마카세 오사이초밥 성수점</b><small>연무장3길 9-14 · 58.6㎡ · Claude</small></span><span></span></button></li><li><button type="button"><span><b>다반</b><small>서울숲4길 18-10 · 107.5㎡ · Claude</small></span><span></span></button></li><li><button type="button"><span><b>르프리크(LE FREAK)</b><small>연무장5길 9-16 · 87.4㎡ · Claude</small></span><span></span></button></li><li><button type="button"><span><b>온량</b><small>서울숲4길 26-10 · 80.4㎡ · Claude</small></span><span></span></button></li><li><button type="button"><span><b>타코튜즈데이 성수점</b><small>왕십리로10길 10 · 163.7㎡ · Claude</small></span><span></span></button></li><li><button type="button"><span><b>성수장</b><small>아차산로11길 11 · 76.1㎡ · Claude</small></span><span></span></button></li><li><button type="button"><span><b>코끼리베이글</b><small>성수이로26길 17 · 674.7㎡ · Claude</small></span><span></span></button></li><li><button type="button"><span><b>꿉당(성수점)</b><small>성수이로20길 10 · 142.7㎡ · Claude</small></span><span></span></button></li><li><button type="button"><span><b>난포</b><small>서울숲4길 18-8 · 109.6㎡ · Gemini</small></span><span></span></button></li><li><button type="button"><span><b>제스티 살룬(zesty saloon)</b><small>서울숲4길 13 · 184.6㎡ · Gemini</small></span><span></span></button></li><li><button type="button"><span><b>스시도쿠더성수</b><small>서울숲6길 13 · 115.1㎡ · Gemini</small></span><span></span></button></li><li><button type="button"><span><b>고집132 성수본점</b><small>왕십리로8길 5 · 132㎡ · 구글 AI 개요</small></span><span></span></button></li><li><button type="button"><span><b>아웃오브오더</b><small>아차산로13길 2 · 152.4㎡ · 구글 AI 개요</small></span><span></span></button></li><li><button type="button"><span><b>심퍼티쿠시 성수점</b><small>아차산로 6 · 277.4㎡ · 구글 AI 개요</small></span><span></span></button></li><li><button type="button"><span><b>원기옥</b><small>아차산로17길 48 · 252.5㎡ · 구글 AI 개요</small></span><span></span></button></li><li><button type="button"><span><b>성수 담린</b><small>왕십리로4길 20 · 127.7㎡ · 네이버 AI탭</small></span><span></span></button></li><li><button type="button"><span><b>오르노 성수점</b><small>뚝섬로17가길 49 · 380.8㎡ · 네이버 AI탭</small></span><span></span></button></li><li><button type="button"><span><b>페레힐</b><small>연무장길 37-22 · 62.9㎡ · 네이버 AI탭</small></span><span></span></button></li><li><button type="button"><span><b>브루크(brewc)</b><small>뚝섬로15길 29-1 · 54.9㎡ · 네이버 AI탭</small></span><span></span></button></li><li><button type="button"><span><b>정선 부뚜막</b><small>서울숲6길 14 · 89.9㎡ · 네이버 AI 브리핑</small></span><span></span></button></li><li><button type="button"><span><b>남영돈 성수점</b><small>성수이로16길 32 · 343.4㎡ · 네이버 AI 브리핑</small></span><span></span></button></li><li><button type="button"><span><b>세디치(Sedici)</b><small>성수이로22길 37 · 72.7㎡ · 네이버 AI 브리핑</small></span><span></span></button></li><li><button type="button"><span><b>요호</b><small>성수일로3길 4 · 40㎡ · 네이버 AI 브리핑</small></span><span></span></button></li><li><button type="button"><span><b>텐동하마다 성수점</b><small>연무장7가길 6-1 · 79.8㎡ · 네이버 AI 브리핑</small></span><span></span></button></li><li><button type="button"><span><b>달맞이광장바베큐 성수점</b><small>아차산로 82 · 294.1㎡ · 네이버 AI 브리핑</small></span><span></span></button></li><li><button type="button"><span><b>샤론</b><small>왕십리로4길 26-7 · 52㎡ · 네이버 AI 브리핑</small></span><span></span></button></li></ul><p class="fact">크기를 찾지 못한 이름: 능동미나리 성수점, 브리비트 성수, 꾸아 성수본점, 자연도소금빵 in 성수, 소문난성수감자탕, 성수다락, 소와나 성수점, 보어드앤헝그리 성수, 바오젠, 베통 성수 플래그십, 성수명당, 뚝떡, 캐치테이블, 테이블링, 미쁘동 서울숲점, 일미락, 사위식당 성수, 다이닝 목로 성수점, 기러기둥지 성수, 시즈니, 에르제 성수</p>
+  <form id="f" role="search"><label for="q">이미 정한 식당이 있나요?</label><input class="find" id="q" type="search" autocomplete="off" placeholder="성수 식당 이름" enterkeyhint="search"><ul id="hits"></ul></form>
+  <div class="src">
+   <p>식당 이름과 면적: <a href="https://data.seoul.go.kr/dataList/OA-16094/S/1/datasetView.do">서울시 일반음식점 인허가 정보</a>(2026년 12월 25일). 영업 중인 119,449곳의 가운데 크기는 55.6㎡입니다.</p>
+   <p>AI 추천 식당 출처: <a href="https://www.genrank.com/ko-kr">GenRank.com</a>. AI가 이름을 말한 것이며 맛이나 품질 순위가 아닙니다. 답에서 자리 수를 세고 식당 크기와 이은 것은 이 앱이 한 일이며 GenRank.com의 결과가 아닙니다.</p>
+   <p>자리 수는 어림입니다. 면적의 35%를 주방으로 빼고, 네 명 상 하나에 통로까지 4.8㎡로 잡았습니다. 신고한 면적과 실제가 다를 수 있으니 전화로 확인하세요.</p>
+  </div>
+ </div>
+</main>
+<div id="layer"><div class="back" id="back"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="st"><div class="grip" id="grip"></div>
+<h2 id="st"></h2><ol id="ask"></ol>
+<div class="two"><a class="go" id="tel" style="display:grid;place-items:center;text-align:center;text-decoration:none" hidden></a><button type="button" class="line" id="copy">물어볼 말 복사하기</button></div>
+<div id="rec"><p style="margin-top:1rem;font-weight:800">뭐라고 하던가요?</p><div class="got" id="got"></div></div>
+<button type="button" class="x" id="close">닫기</button></section></div>
+<script>
+const PAGE={"region":"성수","gus":["성동구"],"root":"../","shops":[["고우성수","연무장길 9-1",61.2,"한식","",["Claude","ChatGPT"]],["이태리국시성수 주식회사","왕십리로8길 18-1",172.2,"한식","",["Claude","네이버 AI 브리핑"]],["멘츠루","성수이로20길 10",48.0,"일식","",["ChatGPT","네이버 AI 브리핑"]],["일심정","성수이로 127",93.2,"일식","024653419",["Claude"]],["오마카세 오사이초밥 성수점","연무장3길 9-14",58.6,"일식","",["Claude"]],["다반","서울숲4길 18-10",107.5,"한식","",["Claude"]],["르프리크(LE FREAK)","연무장5길 9-16",87.4,"기타","",["Claude"]],["온량","서울숲4길 26-10",80.4,"경양식","",["Claude"]],["타코튜즈데이 성수점","왕십리로10길 10",163.7,"외국음식전문점(인도,태국등)","",["Claude"]],["성수장","아차산로11길 11",76.1,"중국식","024623625",["Claude"]],["코끼리베이글","성수이로26길 17",674.7,"기타","024980077",["Claude"]],["꿉당(성수점)","성수이로20길 10",142.7,"한식","",["Claude"]],["난포","서울숲4길 18-8",109.6,"기타","024681616",["Gemini"]],["제스티 살룬(zesty saloon)","서울숲4길 13",184.6,"기타","",["Gemini"]],["스시도쿠더성수","서울숲6길 13",115.1,"일식","",["Gemini"]],["고집132 성수본점","왕십리로8길 5",132.0,"식육(숯불구이)","024666662",["구글 AI 개요"]],["아웃오브오더","아차산로13길 2",152.4,"기타","",["구글 AI 개요"]],["심퍼티쿠시 성수점","아차산로 6",277.4,"경양식","",["구글 AI 개요"]],["원기옥","아차산로17길 48",252.5,"한식","",["구글 AI 개요"]],["성수 담린","왕십리로4길 20",127.7,"기타","",["네이버 AI탭"]],["오르노 성수점","뚝섬로17가길 49",380.8,"경양식","",["네이버 AI탭"]],["페레힐","연무장길 37-22",62.9,"외국음식전문점(인도,태국등)","0221358100",["네이버 AI탭"]],["브루크(brewc)","뚝섬로15길 29-1",54.9,"한식","",["네이버 AI탭"]],["정선 부뚜막","서울숲6길 14",89.9,"한식","024998253",["네이버 AI 브리핑"]],["남영돈 성수점","성수이로16길 32",343.4,"식육(숯불구이)","07088352242",["네이버 AI 브리핑"]],["세디치(Sedici)","성수이로22길 37",72.7,"경양식","",["네이버 AI 브리핑"]],["요호","성수일로3길 4",40.0,"경양식","",["네이버 AI 브리핑"]],["텐동하마다 성수점","연무장7가길 6-1",79.8,"일식","",["네이버 AI 브리핑"]],["달맞이광장바베큐 성수점","아차산로 82",294.1,"한식","",["네이버 AI 브리핑"]],["샤론","왕십리로4길 26-7",52.0,"일식","",["네이버 AI 브리핑"]]]}; // region, gus, shops: [이름, 주소, 면적, 업태, 전화, [말한 AI]]
+let SHOPS=null;
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const ONE=['','한','두','세','네','다섯','여섯','일곱','여덟','아홉'],TEN=['','열','스물','서른','마흔'];
+const word=n=>n===20?'스무 명':TEN[n/10|0]+ONE[n%10]+' 명';
+const SIZES=[[30,'작은 편인 식당','열 곳 중 두 곳은 이보다 작아요'],[56,'가운데 크기 식당','절반은 이보다 작아요'],[83,'조금 큰 식당','열 곳 중 일곱 곳은 이보다 작아요'],[158,'큰 식당','열 곳 중 아홉 곳은 이보다 작아요']].map(a=>({area:a[0],name:a[1],note:'서울 식당 '+a[2]}));
+const toShop=s=>({area:s[2],name:s[0],addr:s[1],note:s[3],tel:s[4]||'',ai:s[5]||[]});
+const BASE=PAGE.shops.length?PAGE.shops.map(toShop):SIZES,AIP=BASE!==SIZES;
+let list=BASE,cur=AIP?0:1,n=11,store={};
+try{store=JSON.parse(localStorage.getItem('eleven')||'{}');if(store.n>=2&&store.n<=40)n=store.n}catch(e){}
+const asked=+new URLSearchParams(location.search).get('n');if(asked>=2&&asked<=40)n=asked;
+const at=BASE.findIndex(s=>s.addr&&'#'+encodeURIComponent(s.name)===location.hash);if(at>=0)cur=at;
+const save=()=>{try{localStorage.setItem('eleven',JSON.stringify(store))}catch(e){}};
+const tablesOf=a=>Math.max(1,Math.round(a*.65/4.8));
+function plan(area){
+ const W=Math.sqrt(area*4/3),H=W*.75,k=H*.35,h=H-k,t=tablesOf(area);let best=[0,1];
+ for(let c=1;c<=t;c++){const r=Math.ceil(t/c),s=Math.min(W/c/1.35,h/r/1.5);if(s>best[0])best=[s,c]}
+ const c=best[1],r=Math.ceil(t/c),cw=W/c,ch=h/r,sc=Math.min(1,best[0]),tb=[];
+ for(let i=0;i<t;i++)tb.push([cw*(i%c+.5),k+ch*((i/c|0)+.5)]);
+ return{W,H,k,tb,sc};
+}
+const el=(p,t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
+function draw(svg,s){
+ svg.textContent='';const P=plan(s.area),VW=Math.max(10.9,P.W+.6),top=.2,x0=(VW-P.W)/2;
+ const base=Math.max(7.95,P.H+top),y0=base-P.H,VH=base+1.75;
+ svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
+ el(svg,'rect',{x:x0,y:y0,width:P.W,height:P.H,fill:'var(--floor)'});
+ for(let y=P.k+.9;y<P.H;y+=.9)el(svg,'line',{x1:x0,x2:x0+P.W,y1:y0+y,y2:y0+y,stroke:'var(--floor2)','stroke-width':.035});
+ el(svg,'rect',{x:x0,y:y0,width:P.W,height:P.k,fill:'var(--steel)'});
+ const kt=el(svg,'text',{x:VW/2,y:y0+P.k/2+.17,'text-anchor':'middle','font-size':.5,fill:'var(--ink)'});kt.textContent='주방';
+ el(svg,'rect',{x:x0,y:y0,width:P.W,height:P.H,fill:'none',stroke:'var(--ink)','stroke-width':.13});
+ el(svg,'line',{x1:VW/2-.55,x2:VW/2+.55,y1:base,y2:base,stroke:'var(--wall)','stroke-width':.2});
+ s.seats=[];const q=P.sc;
+ P.tb.forEach(([tx,ty])=>{const X=x0+tx,Y=y0+ty;
+  el(svg,'rect',{x:X-.45*q,y:Y-.3*q,width:.9*q,height:.6*q,rx:.06,fill:'var(--wood)'});
+  for(const[a,b]of[[-.24,-.52],[.24,-.52],[-.24,.52],[.24,.52]]){el(svg,'circle',{cx:X+a*q,cy:Y+b*q,r:.17*q,fill:'none',stroke:'var(--wood)','stroke-width':.05});s.seats.push([X+a*q,Y+b*q])}});
+ s.r=.2*q;s.svg=svg;s.VW=VW;s.base=base;s.ppl=[];
+}
+function seat(s,inside){
+ while(s.ppl.length>n)s.ppl.pop().remove();
+ while(s.ppl.length<n){const i=s.ppl.length,c=el(s.svg,'circle',{class:'p',r:s.r});c.style.setProperty('--i',i);c.style.transform=`translate(${s.VW/2}px,${s.base+.5}px)`;s.ppl.push(c)}
+ s.svg.getBoundingClientRect();
+ const cap=s.seats.length,per=18;
+ s.ppl.forEach((c,i)=>{let x,y;if(inside&&i<cap)[x,y]=s.seats[i];else{const j=inside?i-cap:i,m=inside?n-cap:n,row=j/per|0,cnt=Math.min(per,m-row*per);x=s.VW/2+((j%per)-(cnt-1)/2)*.55;y=s.base+.75+row*.6}c.style.transform=`translate(${x}px,${y}px)`});
+ s.svg.setAttribute('aria-label',`${s.area}㎡ 식당에 ${word(n)} 중 ${Math.min(n,cap)}명이 앉은 그림`);
+}
+function build(){
+ $('track').textContent='';
+ list.forEach(s=>{const d=document.createElement('div');d.className='slide';const g=document.createElementNS(NS,'svg');g.setAttribute('role','img');const a=document.createElement('p');a.className='name';a.textContent=s.name;const b=document.createElement('p');b.className='meta';b.textContent=`${s.area}㎡(약 ${Math.round(s.area/3.3058)}평) · ${s.note}`;d.append(g,a,b);if(s.addr){const c=document.createElement('p');c.className='meta';c.textContent=s.addr+(s.ai.length?` · AI ${s.ai.length}곳이 이름을 말함`:'');d.append(c)}$('track').append(d);draw(g,s)});
+}
+const fit=a=>{const t=tablesOf(a),k=Math.ceil(n/4)/t;return n>t*4?['다 못 앉아요',1]:k>=.7?['거의 통째로',0]:k>=.5?['가게 절반',0]:['앉을 만해요',0]};
+function show(){
+ $('track').style.transform=`translateX(${-cur*100}%)`;$('n').value=n;$('who').textContent=word(n);
+ list.forEach((s,i)=>{seat(s,i===cur);s.svg.parentNode.inert=i!==cur});
+ $('prev').disabled=cur===0;$('next').disabled=cur===list.length-1;
+ const real=list!==BASE;$('prev').textContent=real?'돌아가기':AIP?'앞 식당':'더 작은 식당';$('next').textContent=AIP?'다음 식당':'더 큰 식당';if(real)$('prev').disabled=false;
+ const s=list[cur],t=tablesOf(s.area),need=Math.ceil(n/4),cap=t*4;let a,b;
+ if(n>cap){a=`${n-cap}명은 문밖에 서 있어요.`;b=`상이 ${t}개쯤 들어가는 크기라 ${word(n)}이 한 번에 앉기는 어려워 보여요.`}
+ else if(need/t>=.7){a='앉으면 가게가 거의 다 차요.';b=`상 ${t}개쯤에서 ${need}개를 써요. 통째로 비어 있어야 하니 미리 예약하세요.`}
+ else if(need/t>=.5){a='앉을 수는 있는데, 가게 절반을 차지해요.';b=`상 ${t}개쯤에서 ${need}개를 써요. 그냥 가면 자리가 없기 쉬우니 꼭 전화하세요.`}
+ else if(need/t>=.25){a='전화하고 가는 게 좋아요.';b=`상 ${t}개쯤에서 ${need}개를 붙여야 해요.`}
+ else{a='크기는 넉넉한 편이에요.';b=`상 ${t}개쯤에서 ${need}개면 돼요. 붙어 앉을 수 있는지만 물어보세요.`}
+ if($('all'))[...$('all').children].forEach((l,i)=>{const[x,no]=fit(BASE[i].area),e=l.querySelector('span:last-child');e.textContent=x;e.className=no?'no':''});
+ $('v1').textContent=a;$('v2').textContent=b;store.n=n;save();
+}
+const setN=v=>{n=Math.min(40,Math.max(2,v));show()};
+$('minus').onclick=()=>setN(n-1);$('plus').onclick=()=>setN(n+1);$('n').oninput=e=>setN(+e.target.value);
+const move=i=>{cur=Math.min(list.length-1,Math.max(0,i));show()};
+$('next').onclick=()=>move(cur+1);
+$('prev').onclick=()=>{if(list!==BASE)history.back();else move(cur-1)};
+// 좌우 스와이프: 화면 가장자리 24px는 폰의 뒤로 가기에 양보
+let sw=null;const V=$('view');
+V.onpointerdown=e=>{if(e.clientX<24||e.clientX>innerWidth-24||list.length<2)return;sw={x:e.clientX,y:e.clientY,id:e.pointerId,on:false}};
+V.onpointermove=e=>{if(!sw||e.pointerId!==sw.id)return;let d=e.clientX-sw.x;if(!sw.on){if(Math.abs(d)<8)return;if(Math.abs(e.clientY-sw.y)>Math.abs(d)){sw=null;return}sw.on=true;try{V.setPointerCapture(sw.id)}catch(_){}$('track').classList.add('drag')}
+ if((cur===0&&d>0)||(cur===list.length-1&&d<0))d*=.25;sw.d=d;$('track').style.transform=`translateX(calc(${-cur*100}% + ${d}px))`};
+const end=()=>{if(!sw)return;const d=sw.on?sw.d||0:0,on=sw.on;sw=null;$('track').classList.remove('drag');if(on)move(cur+(d<-55?1:d>55?-1:0))};
+V.onpointerup=end;V.onpointercancel=end;
+// 식당 찾기
+const norm=s=>s.toLowerCase().replace(/\s/g,'');
+const note=t=>{const l=document.createElement('li');l.style.padding='.7rem 0';l.textContent=t;$('hits').append(l)};
+async function find(){let q=norm($('q').value);$('hits').textContent='';if(!q)return;
+ if(!SHOPS){note('식당 목록을 불러오는 중이에요.');try{SHOPS=(await Promise.all(PAGE.gus.map(g=>fetch(PAGE.root+'shops/'+encodeURIComponent(g)+'.json').then(r=>{if(!r.ok)throw 0;return r.json()})))).flat()}catch(e){$('hits').textContent='';note('목록을 불러오지 못했어요. 인터넷 연결을 보고 다시 눌러 주세요.');return}q=norm($('q').value);$('hits').textContent='';if(!q)return}
+ const r=SHOPS.filter(s=>norm(s[0]).includes(q)).slice(0,8);
+ if(!r.length){note(PAGE.gus.join(', ')+' 자료에 없는 이름이에요. 간판에 적힌 이름의 앞 두 글자만 넣어 보세요.');return}
+ r.forEach(s=>{const l=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=s[0];const m=document.createElement('small');m.textContent=`${s[1]} · ${s[2]}㎡`;b.append(m);b.onclick=()=>{const was=list!==BASE;pick(s);history[was?'replaceState':'pushState']({v:'shop'},'')};l.append(b);$('hits').append(l)})}
+function pick(s){keep=list===BASE?cur:keep;list=[toShop(s)];cur=0;build();show();$('q').value='';$('hits').textContent='';$('q').blur();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+let keep=cur;
+function home(){if(list===BASE)return;list=BASE;cur=keep;build();show()}
+$('q').oninput=find;$('f').onsubmit=e=>{e.preventDefault();find()};
+// 물어볼 말 시트
+const lines=()=>{const s=list[cur],t=tablesOf(s.area),need=Math.ceil(n/4);return[`${word(n)}인데 한 번에 앉을 수 있나요?`,need>1?`상 ${need}개를 붙여 주실 수 있나요? 아니면 나눠 앉아야 하나요?`:'한 상에 다 앉을 수 있나요?',n>t*4?'몇 명까지 한 번에 받으시나요?':'그 시간에 단체 예약이 또 있나요?','메뉴를 미리 정해서 말씀드려야 하나요?','예약금이 있나요? 사람이 줄면 언제까지 알려 드리면 되나요?']};
+const ANS=['다 같이 앉아요','나눠 앉아요','안 된대요'];
+function sheetFill(){const s=list[cur];$('st').textContent=s.addr?`${s.name}에 전화할 때`:'식당에 전화할 때';$('ask').textContent='';lines().forEach(t=>{const l=document.createElement('li');l.textContent=t;$('ask').append(l)});
+ $('rec').hidden=!s.addr;const key=s.name+'|'+s.addr;$('got').textContent='';if(s.addr)ANS.forEach(a=>{const b=document.createElement('button');b.type='button';b.textContent=a;b.setAttribute('aria-pressed',store[key]===a);b.onclick=()=>{store[key]=a;save();sheetFill()};$('got').append(b)});$('copy').textContent='물어볼 말 복사하기';$('tel').hidden=!s.tel;if(s.tel){$('tel').href='tel:'+s.tel;$('tel').textContent='전화 걸기'}}
+let sheetOn=false;
+const paint=()=>{$('layer').className=sheetOn?'open':'';$('sheet').style.transform='';$('sheet').style.transition='';document.querySelector('main').inert=sheetOn};
+$('go').onclick=()=>{sheetFill();sheetOn=true;history.pushState({v:'sheet'},'');paint();$('close').focus()};
+const shut=()=>{if(sheetOn)history.back()};
+$('close').onclick=$('back').onclick=shut;addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+addEventListener('popstate',()=>{if(sheetOn){sheetOn=false;paint();$('go').focus();return}home()});
+let gy=null;$('grip').onpointerdown=e=>{gy=e.clientY;$('grip').setPointerCapture(e.pointerId);$('sheet').style.transition='none'};
+$('grip').onpointermove=e=>{if(gy!==null)$('sheet').style.transform=`translateY(${Math.max(0,e.clientY-gy)}px)`};
+$('grip').onpointerup=$('grip').onpointercancel=e=>{if(gy===null)return;const d=e.clientY-gy;gy=null;$('sheet').style.transition='';if(d>70)shut();else $('sheet').style.transform=''};
+$('copy').onclick=async()=>{const s=list[cur],t=(s.addr?s.name+'\n':'')+lines().map((l,i)=>`${i+1}. ${l}`).join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='복사했어요'}catch(e){$('copy').textContent='복사가 막혔어요. 글을 길게 눌러 복사하세요'}};
+$('area').onchange=e=>{location.href=e.target.value+'?n='+n};
+if($('all'))[...$('all').children].forEach((l,i)=>l.firstElementChild.onclick=()=>{if(list!==BASE){list=BASE;build()}move(i);scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('share').onclick=async()=>{const s=list[cur],inBase=list===BASE,u=new URL(location.pathname,location.href);u.searchParams.set('n',n);if(s.addr&&inBase)u.hash=encodeURIComponent(s.name);
+ const text=s.addr?`${s.name}(${s.addr}) 어때요? ${word(n)}이면 ${$('v1').textContent}`:`우리 ${word(n)}이에요. 식당 크기부터 볼까요?`;
+ try{if(navigator.share)await navigator.share({text,url:u.href});else{await navigator.clipboard.writeText(text+'\n'+u.href);$('share').textContent='복사했어요';setTimeout(()=>$('share').textContent='단톡방에 보내기',2000)}}catch(e){if(e.name!=='AbortError')$('share').textContent='보내지 못했어요'}};
+if(history.state)history.replaceState(null,'');
+build();show();
+</script>
+</body>
+</html>
